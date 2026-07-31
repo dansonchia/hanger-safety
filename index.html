@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroCore | Night City Hangar Command</title>
+    <!-- Modern Tech Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0b10;
+            --card-bg: rgba(18, 22, 36, 0.75);
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff0055;
+            --neon-amber: #ffb700;
+            --neon-green: #00ff66;
+            --text-main: #e0e6ed;
+            --text-muted: #8a99ad;
+            --border-glow: rgba(0, 243, 255, 0.2);
+            --danger-glow: rgba(ff, 0, 85, 0.25);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(255, 0, 85, 0.05) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--border-glow), inset 0 0 15px var(--border-glow);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin: 0 0 8px 0;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-blue);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 span {
+            color: var(--neon-blue);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(10, 11, 16, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px var(--border-glow);
+        }
+
+        select option {
+            background: var(--bg-base);
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--neon-blue), #0088ff);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--neon-blue);
+            background: linear-gradient(135deg, #33f6ff, #3399ff);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        th {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        tbody tr {
+            background: rgba(15, 20, 32, 0.8);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        td {
+            padding: 16px 15px;
+            vertical-align: middle;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        td:first-child {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            border-left: 3px solid var(--neon-blue);
+        }
+
+        td:last-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* High-Risk Hazardous Row Override */
+        tr.high-risk {
+            background: rgba(45, 10, 20, 0.75) !important;
+            box-shadow: 0 0 15px var(--danger-glow);
+            animation: pulse-border 2s infinite alternate;
+        }
+
+        tr.high-risk td:first-child {
+            border-left: 3px solid var(--neon-pink) !important;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 5px var(--danger-glow); }
+            100% { box-shadow: 0 0 18px rgba(255, 0, 85, 0.4); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-danger {
+            background: rgba(255, 0, 85, 0.2);
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            box-shadow: 0 0 8px rgba(255, 0, 85, 0.3);
+        }
+
+        .badge-safe {
+            background: rgba(0, 255, 102, 0.15);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+
+        .checklist-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .checklist-box strong {
+            color: var(--neon-amber);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .checklist-box ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #c0cbdb;
+        }
+
+        .checklist-box li {
+            margin-bottom: 2px;
+        }
+
+        .protocol-desc {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .text-danger { color: var(--neon-pink); font-weight: 600; }
+        .text-muted { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AERO<span>CORE</span> // BAY COMMAND</h1>
+        <p class="subtitle">Real-Time Aircraft Maintenance, Logistics Dispatch & Zone Crowd Control</p>
+    </header>
+
+    <div class="grid-container">
+        <!-- Booking Controls -->
+        <div class="card">
+            <h2>Schedule Bay Work</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="tailNumber">Aircraft Tail Number</label>
+                    <input type="text" id="tailNumber" placeholder="e.g., 9V-SGA" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="bayNumber">Assigned Hangar Bay</label>
+                    <select id="bayNumber" required>
+                        <option value="">Select Bay Location...</option>
+                        <option value="Bay 01">Bay 01 (North Wing)</option>
+                        <option value="Bay 02">Bay 02 (North Wing)</option>
+                        <option value="Bay 03">Bay 03 (South Heavy Zone)</option>
+                        <option value="Bay 04">Bay 04 (South Heavy Zone)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobType">Maintenance Protocol</label>
+                    <select id="jobType" required>
+                        <option value="">Select Maintenance Type...</option>
+                        <option value="Routine Inspection" data-risk="low">Routine Inspection</option>
+                        <option value="Avionics Check" data-risk="low">Avionics Check</option>
+                        <option value="Tire & Brake Replacement" data-risk="low">Tire & Brake Replacement</option>
+                        <option value="Engine Teardown" data-risk="high">Engine Teardown [HIGH RISK]</option>
+                        <option value="Landing Gear Swap" data-risk="high">Landing Gear Swap [HIGH RISK]</option>
+                        <option value="Structural Frame Repair" data-risk="high">Structural Frame Repair [HIGH RISK]</option>
+                    </select>
+                </div>
+
+                <button type="submit">Dispatch Schedule Entry</button>
+            </form>
+        </div>
+
+        <!-- Live Bay Monitoring Schedule Table -->
+        <div class="card">
+            <h2>Active Hangar Telemetry</h2>
+            <div class="table-responsive">
+                <table id="scheduleTable">
+                    <thead>
+                        <tr>
+                            <th>Tail No.</th>
+                            <th>Bay</th>
+                            <th>Job Task</th>
+                            <th>Logistics Pre-Stage Checklist</th>
+                            <th>Crowd Protocol & Hazard Warnings</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Dynamic schedule entries load here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Automatic pre-set tool checklists mapped to maintenance jobs
+        const toolChecklists = {
+            "Routine Inspection": ["Standard Tool Kit", "Flashlights", "Inspection Mirror"],
+            "Avionics Check": ["Multimeter", "Wire Harness Tester", "Static Protection Kit"],
+            "Tire & Brake Replacement": ["Hydraulic Axle Jack", "Torque Wrench (High Range)", "Brake Bleeder Unit"],
+            "Engine Teardown": ["Overhead Crane", "Engine Stand", "Heavy Hydraulic Hoist", "Pneumatic Wrenches"],
+            "Landing Gear Swap": ["Main Gear Jacks", "Alignment Jig", "Heavy Torque Multipliers"],
+            "Structural Frame Repair": ["Pneumatic Riveters", "Composite Heating Blankets", "NDT Scanner"]
+        };
+
+        const bookingForm = document.getElementById('bookingForm');
+        const tableBody = document.getElementById('tableBody');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Extract User Inputs
+            const tailNumber = document.getElementById('tailNumber').value.toUpperCase();
+            const bayNumber = document.getElementById('bayNumber').value;
+            const jobSelect = document.getElementById('jobType');
+            const jobType = jobSelect.value;
+            const isHighRisk = jobSelect.options[jobSelect.selectedIndex].getAttribute('data-risk') === 'high';
+
+            // Generate Pre-staged Tool Checklist HTML
+            const tools = toolChecklists[jobType] || ["Standard Tool Kit"];
+            const toolListHtml = `
+                <div class="checklist-box">
+                    <strong>Auto-Dispatched to Logistics:</strong>
+                    <ul>${tools.map(t => `<li>${t}</li>`).join('')}</ul>
+                </div>`;
+
+            // Build Dynamic Table Row
+            const row = document.createElement('tr');
+
+            // Apply Conditional Formatting for Hazard Risk Level
+            if (isHighRisk) {
+                row.classList.add('high-risk');
+            }
+
+            row.innerHTML = `
+                <td><strong style="color: #fff; font-size: 1.1rem; font-family: 'Orbitron';">${tailNumber}</strong></td>
+                <td style="color: var(--neon-blue); font-weight: 600;">${bayNumber}</td>
+                <td>${jobType}</td>
+                <td>${toolListHtml}</td>
+                <td>
+                    ${isHighRisk ? 
+                        `<span class="badge badge-danger">HAZARD: RESTRICTED ZONE</span>
+                         <span class="protocol-desc text-danger">Non-essential staff stay clear! Automated Bay Crowd Control Enforced.</span>` : 
+                        `<span class="badge badge-safe">CLEAR ACCESS</span>
+                         <span class="protocol-desc text-muted">Standard PPE Required. Open floor clearance.</span>`
+                    }
+                </td>
+            `;
+
+            // Insert new schedule entry at top of table
+            tableBody.insertBefore(row, tableBody.firstChild);
+
+            // Reset Input Form
+            bookingForm.reset();
+        });
+    </script>
+</body>
+</html>
