@@ -138,7 +138,7 @@
             color: #ffffff;
         }
 
-        button {
+        .btn-dispatch {
             width: 100%;
             padding: 13px;
             background: var(--gold-accent);
@@ -154,7 +154,7 @@
             transition: background 0.2s ease;
         }
 
-        button:hover {
+        .btn-dispatch:hover {
             background: #e5be48;
         }
 
@@ -198,6 +198,16 @@
             border-left: 3px solid var(--hazard-red);
         }
 
+        /* Completed Task Row Styling */
+        tr.completed-row {
+            background-color: rgba(255, 255, 255, 0.02) !important;
+            opacity: 0.6;
+        }
+
+        tr.completed-row td:first-child {
+            border-left: 3px solid var(--text-secondary) !important;
+        }
+
         .badge {
             display: inline-block;
             padding: 4px 8px;
@@ -218,6 +228,12 @@
             background: var(--safe-bg);
             color: #4ade80;
             border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .badge-completed {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
         }
 
         .checklist-box {
@@ -251,6 +267,29 @@
         }
 
         .text-danger { color: #f87171; font-weight: 600; }
+
+        /* Complete Task Action Button */
+        .btn-complete {
+            background: transparent;
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .btn-complete:hover {
+            background: var(--gold-accent);
+            color: #0b0e14;
+        }
     </style>
 </head>
 <body>
@@ -294,7 +333,7 @@
                     </select>
                 </div>
 
-                <button type="submit">Log Schedule Entry</button>
+                <button type="submit" class="btn-dispatch">Log Schedule Entry</button>
             </form>
         </div>
 
@@ -309,6 +348,7 @@
                         <th>Task Type</th>
                         <th>Dispatched Logistics Checklist</th>
                         <th>Safety Protocol Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody"></tbody>
@@ -353,7 +393,7 @@
                 <td><strong style="color: #ffffff;">${bayNumber}</strong></td>
                 <td>${jobType}</td>
                 <td>${toolListHtml}</td>
-                <td>
+                <td class="status-cell">
                     ${isHighRisk ? 
                         `<span class="badge badge-danger">HAZARD: RESTRICTED</span>
                          <span class="protocol-desc text-danger">Restricted Access. Bay crowd control active.</span>` : 
@@ -361,11 +401,31 @@
                          <span class="protocol-desc">Standard PPE required.</span>`
                     }
                 </td>
+                <td>
+                    <button type="button" class="btn-complete" onclick="completeJob(this)">Complete & Clear Bay</button>
+                </td>
             `;
 
             tableBody.insertBefore(row, tableBody.firstChild);
             bookingForm.reset();
         });
+
+        // Function to handle job completion and bay clearance
+        function completeJob(button) {
+            const row = button.closest('tr');
+            row.classList.remove('high-risk');
+            row.classList.add('completed-row');
+
+            // Update Status Cell
+            const statusCell = row.querySelector('.status-cell');
+            statusCell.innerHTML = `
+                <span class="badge badge-completed">JOB COMPLETED</span>
+                <span class="protocol-desc" style="color: #4ade80;">✓ Bay cleared for next aircraft arrival.</span>
+            `;
+
+            // Disable / Remove Button
+            button.remove();
+        }
     </script>
 </body>
 </html>
